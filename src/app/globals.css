@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #F7F6F1;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EFECE3;
+  --border-subtle: #E4E0D4;
+  --text-primary: #252B27;
+  --text-secondary: #5B635E;
+  --brand-primary: #173D32;
+  --brand-primary-hover: #102C24;
+  --brand-secondary: #D9B66F;
+  --brand-secondary-soft: rgba(217, 182, 111, 0.16);
+  --success: #1E6B52;
+  --warning: #B7791F;
+  --danger: #B83232;
+}
+
+.dark {
+  --bg-page: #111B17;
+  --bg-surface: #1B2922;
+  --bg-card: #27382F;
+  --bg-muted: #1E2E26;
+  --border-subtle: #2F4439;
+  --text-primary: #E9E7DE;
+  --text-secondary: #A9B5AE;
+  --brand-primary: #D9B66F;
+  --brand-primary-hover: #E6C88A;
+  --brand-secondary: #173D32;
+  --brand-secondary-soft: rgba(217, 182, 111, 0.14);
+  --success: #45B68C;
+  --warning: #E5A93C;
+  --danger: #E06C6C;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-muted: var(--bg-muted);
+  --color-border: var(--border-subtle);
+  --color-foreground: var(--text-primary);
+  --color-secondary-text: var(--text-secondary);
+  --color-primary: var(--brand-primary);
+  --color-accent: var(--brand-secondary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-noto-naskh), "Noto Naskh Arabic", "Amiri", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.arabic-text {
+  font-family: var(--font-noto-naskh), "Noto Naskh Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
 }
